@@ -1,41 +1,33 @@
-# MSR to PDF Converter
+# MSR to PDF
 
-This utility converts `.msr` (PHYWE measure 4) files into high-quality PDF reports with graphs.
+**PHYWE measure 4** → Python · Matplotlib → **A4 PDF**
 
-## 🚀 Quick Start
+Turn a measurement into a landscape plot with axis labels and units. Process one recording, several selected files or an entire experiment folder.
 
-The tool is designed to be completely autonomous. You only need the shell script to get started.
+## Convert a recording
 
-### For macOS and Linux:
-1. **Download the script:**
-   ```bash
-   curl -O https://raw.githubusercontent.com/shehatesdenis/msr-to-pdf/main/msr_to_pdf.sh
-   ```
+Download [msr_to_pdf.sh](msr_to_pdf.sh) into a writable directory. On macOS or Linux, run it with Bash and Python 3 available.
 
-2. **Make it executable:**
-   ```bash
-   chmod +x msr_to_pdf.sh
-   ```
+```bash
+bash msr_to_pdf.sh experiment.msr
+```
 
-3. **Run it:**
-   ```bash
-   ./msr_to_pdf.sh your_file.msr
-   # OR
-   ./msr_to_pdf.sh path/to/folder_with_msr
-   ```
+Enter an output folder name when prompted. The script creates the folder next to the script and prints its path when conversion finishes.
 
-## 🛠 How it works
+## Batch examples
 
-You don't need to manually install Python libraries or clone the whole repo. When you run the `.sh` script:
-1. It checks if **Python 3** is installed on your system.
-2. It automatically installs necessary dependencies (like `matplotlib`) via `pip`.
-3. It extracts the embedded Python converter logic into a local file.
-4. It processes your `.msr` files and asks you for a folder name to save the resulting PDFs.
+| Input | Command |
+| --- | --- |
+| Two recordings | `bash msr_to_pdf.sh first.msr second.msr` |
+| A directory | `bash msr_to_pdf.sh ./measurements` |
+| A path with spaces | `bash msr_to_pdf.sh "Lab 3/run 1.msr"` |
 
-## 📋 Requirements
+## Environment
 
-- **Python 3** must be installed on your system.
-- **pip** (Python package manager) should be available for automatic dependency installation.
+The Bash wrapper unpacks its embedded Python converter and uses pip to install Matplotlib if missing. To keep dependencies local, activate a virtual environment before running the script.
 
-## 📁 Files
-- `msr_to_pdf.sh`: The only file you need. It contains both the Bash wrapper and the embedded Python conversion engine.
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install matplotlib
+```
